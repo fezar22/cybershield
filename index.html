@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield — Симулятор защиты данных</title>
+  <meta name="description" content="Образовательный симулятор кибербезопасности. Учись распознавать атаки через реальные сценарии." />
+
+  <!-- Fonts -->
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN: LANDING
+============================================================ -->
+<div id="screen-landing" class="screen active">
+
+  <!-- Animated grid background -->
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="logo">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-label="CyberShield Logo">
+        <path d="M18 3L4 9V18C4 26.28 10.12 34.03 18 36C25.88 34.03 32 26.28 32 18V9L18 3Z" fill="var(--color-primary)" opacity="0.2"/>
+        <path d="M18 3L4 9V18C4 26.28 10.12 34.03 18 36C25.88 34.03 32 26.28 32 18V9L18 3Z" stroke="var(--color-primary)" stroke-width="2" fill="none"/>
+        <path d="M12 18L16 22L24 14" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text">CyberShield</span>
+    </div>
+    <button class="btn-theme" data-theme-toggle aria-label="Переключить тему">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </header>
+
+  <main class="landing-main">
+    <div class="landing-content">
+      <div class="badge">Хакатон · Банк Центр-Инвест</div>
+      <h1 class="landing-title">Научись<br/><span class="accent">защищать себя</span><br/>в цифровом мире</h1>
+      <p class="landing-desc">Интерактивный симулятор кибератак. Проходи реальные сценарии — офис, дом, публичный Wi-Fi — и формируй устойчивые поведенческие паттерны безопасности.</p>
+      <div class="landing-stats">
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Сценария</span></div>
+        <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Атак</span></div>
+        <div class="stat"><span class="stat-num">5</span><span class="stat-label">Типов угроз</span></div>
+      </div>
+      <div class="landing-actions">
+        <button class="btn-primary btn-large" id="btn-start">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Начать обучение
+        </button>
+        <button class="btn-ghost btn-large" id="btn-profile">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Личный кабинет
+        </button>
+      </div>
+    </div>
+    <div class="landing-visual" aria-hidden="true">
+      <div class="cyber-terminal">
+        <div class="terminal-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="terminal-title">threat_scanner.exe</span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">scan --mode=deep</span></div>
+          <div class="t-line t-warn">⚠ Обнаружен фишинговый домен: paypa1.com</div>
+          <div class="t-line t-info">→ Анализирую заголовки письма...</div>
+          <div class="t-line t-warn">⚠ SPF: FAIL | DKIM: не подписано</div>
+          <div class="t-line t-info">→ Проверка отправителя...</div>
+          <div class="t-line t-danger">✕ Попытка кражи данных заблокирована</div>
+          <div class="t-line t-success">✓ Угроза нейтрализована</div>
+          <div class="t-line"><span class="t-prompt">$</span> <span class="t-cursor">_</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint">
+    <div class="threat-ticker">
+      <span>Фишинг</span><span class="sep">·</span>
+      <span>Скимминг</span><span class="sep">·</span>
+      <span>Социальная инженерия</span><span class="sep">·</span>
+      <span>Подбор пароля</span><span class="sep">·</span>
+      <span>Дипфейк</span><span class="sep">·</span>
+      <span>Публичный Wi-Fi</span><span class="sep">·</span>
+      <span>Фишинг</span><span class="sep">·</span>
+      <span>Скимминг</span><span class="sep">·</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: LOGIN / REGISTER
+============================================================ -->
+<div id="screen-auth" class="screen">
+  <div class="auth-wrapper">
+    <button class="btn-back" id="btn-back-auth">← Назад</button>
+    <div class="auth-card">
+      <div class="logo centered">
+        <svg width="40" height="40" viewBox="0 0 36 36" fill="none">
+          <path d="M18 3L4 9V18C4 26.28 10.12 34.03 18 36C25.88 34.03 32 26.28 32 18V9L18 3Z" fill="var(--color-primary)" opacity="0.2"/>
+          <path d="M18 3L4 9V18C4 26.28 10.12 34.03 18 36C25.88 34.03 32 26.28 32 18V9L18 3Z" stroke="var(--color-primary)" stroke-width="2" fill="none"/>
+          <path d="M12 18L16 22L24 14" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-text">CyberShield</span>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Войти</button>
+        <button class="auth-tab" data-tab="register">Регистрация</button>
+      </div>
+      <form class="auth-form" id="login-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="user@example.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="login-pass">Пароль</label>
+          <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div id="login-error" class="form-error hidden">Неверный логин или пароль</div>
+        <button type="submit" class="btn-primary full-width">Войти</button>
+        <p class="auth-hint">Нет аккаунта? <a href="#" class="link" id="switch-to-register">Зарегистрироваться</a></p>
+      </form>
+      <form class="auth-form hidden" id="register-form">
+        <div class="field">
+          <label for="reg-name">Имя</label>
+          <input type="text" id="reg-name" placeholder="Алексей" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" placeholder="user@example.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="reg-pass">Пароль</label>
+          <input type="password" id="reg-pass" placeholder="Минимум 6 символов" autocomplete="new-password" />
+        </div>
+        <div id="reg-error" class="form-error hidden"></div>
+        <button type="submit" class="btn-primary full-width">Создать аккаунт</button>
+        <p class="auth-hint">Уже есть аккаунт? <a href="#" class="link" id="switch-to-login">Войти</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: MAP / SCENARIO SELECTION
+============================================================ -->
+<div id="screen-map" class="screen">
+  <header class="app-header">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+        <path d="M18 3L4 9V18C4 26.28 10.12 34.03 18 36C25.88 34.03 32 26.28 32 18V9L18 3Z" fill="var(--color-primary)" opacity="0.2"/>
+        <path d="M18 3L4 9V18C4 26.28 10.12 34.03 18 36C25.88 34.03 32 26.28 32 18V9L18 3Z" stroke="var(--color-primary)" stroke-width="2" fill="none"/>
+        <path d="M12 18L16 22L24 14" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text">CyberShield</span>
+    </div>
+    <div class="header-center">
+      <div class="hp-bar-mini">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-error)"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+        <div class="hp-track-mini"><div class="hp-fill-mini" id="hp-fill-mini"></div></div>
+        <span class="hp-val-mini" id="hp-val-mini">100</span>
+      </div>
+      <div class="league-badge" id="league-badge-header">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+        <span id="league-name-header">Новичок</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn-icon" id="btn-profile-nav" title="Личный кабинет">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </button>
+      <button class="btn-theme btn-icon" data-theme-toggle aria-label="Тема">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="map-container">
+    <div class="map-header">
+      <h2 class="map-title">Выбери локацию</h2>
+      <p class="map-sub">Каждая среда — новые угрозы. Проходи сценарии, повышай уровень защиты.</p>
+    </div>
+
+    <div class="scenarios-grid">
+      <!-- Scenario 1: Office -->
+      <div class="scenario-card" data-scenario="office" id="card-office">
+        <div class="scenario-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2.5" fill="none"/>
+            <rect x="14" y="18" width="8" height="6" rx="1" fill="currentColor" opacity="0.4"/>
+            <rect x="26" y="18" width="8" height="6" rx="1" fill="currentColor" opacity="0.4"/>
+            <rect x="14" y="27" width="8" height="6" rx="1" fill="currentColor" opacity="0.4"/>
+            <rect x="26" y="27" width="8" height="6" rx="1" fill="currentColor" opacity="0.4"/>
+            <path d="M6 16h36" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="scenario-info">
+          <span class="scenario-env">Среда 1</span>
+          <h3 class="scenario-name">Офис</h3>
+          <p class="scenario-desc">Рабочий мессенджер, корпоративная почта, общие диски. Фишинг и социальная инженерия в профессиональном контексте.</p>
+          <div class="scenario-attacks">
+            <span class="attack-tag">Фишинг</span>
+            <span class="attack-tag">Соц. инженерия</span>
+            <span class="attack-tag">Дипфейк</span>
+          </div>
+        </div>
+        <div class="scenario-meta">
+          <span class="scenario-difficulty diff-1">Уровень 1</span>
+          <span class="scenario-progress" id="office-progress">0 / 4</span>
+        </div>
+        <div class="scenario-progress-bar"><div class="spb-fill" id="office-bar" style="width:0%"></div></div>
+      </div>
+
+      <!-- Scenario 2: Home -->
+      <div class="scenario-card" data-scenario="home" id="card-home">
+        <div class="scenario-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M6 22L24 6L42 22V42H30V32H18V42H6V22Z" stroke="currentColor" stroke-width="2.5" fill="none"/>
+            <path d="M20 42V34H28V42" stroke="currentColor" stroke-width="2"/>
+            <circle cx="24" cy="20" r="3" fill="currentColor" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="scenario-info">
+          <span class="scenario-env">Среда 2</span>
+          <h3 class="scenario-name">Дом</h3>
+          <p class="scenario-desc">Личная почта, соцсети, настройки смартфона. Скимминг, подбор пароля и атаки на личные аккаунты.</p>
+          <div class="scenario-attacks">
+            <span class="attack-tag">Скимминг</span>
+            <span class="attack-tag">Подбор пароля</span>
+            <span class="attack-tag">Фишинг</span>
+          </div>
+        </div>
+        <div class="scenario-meta">
+          <span class="scenario-difficulty diff-2">Уровень 2</span>
+          <span class="scenario-progress" id="home-progress">0 / 4</span>
+        </div>
+        <div class="scenario-progress-bar"><div class="spb-fill" id="home-bar" style="width:0%"></div></div>
+      </div>
+
+      <!-- Scenario 3: Public Wi-Fi -->
+      <div class="scenario-card" data-scenario="wifi" id="card-wifi">
+        <div class="scenario-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M24 38c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z" fill="currentColor"/>
+            <path d="M8 22c4.4-4.4 10.5-7 16-7s11.6 2.6 16 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M13 27c3-3 6.7-5 11-5s8 2 11 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M18 32c1.6-1.6 3.8-2.5 6-2.5s4.4.9 6 2.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="scenario-info">
+          <span class="scenario-env">Среда 3</span>
+          <h3 class="scenario-name">Публичный Wi-Fi</h3>
+          <p class="scenario-desc">Кафе, аэропорт, коворкинг. Man-in-the-Middle атаки, перехват трафика, поддельные точки доступа.</p>
+          <div class="scenario-attacks">
+            <span class="attack-tag">MitM</span>
+            <span class="attack-tag">Evil Twin</span>
+            <span class="attack-tag">Перехват</span>
+          </div>
+        </div>
+        <div class="scenario-meta">
+          <span class="scenario-difficulty diff-3">Уровень 3</span>
+          <span class="scenario-progress" id="wifi-progress">0 / 4</span>
+        </div>
+        <div class="scenario-progress-bar"><div class="spb-fill" id="wifi-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: SCENARIO / MISSION
+============================================================ -->
+<div id="screen-mission" class="screen">
+  <header class="mission-header">
+    <button class="btn-back" id="btn-back-mission">← Карта</button>
+    <div class="mission-meta">
+      <span id="mission-env-label" class="mission-env-label">Офис</span>
+      <span id="mission-step-label" class="mission-step-label">1 / 4</span>
+    </div>
+    <div class="hp-bar-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-error)"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+      <div class="hp-track"><div class="hp-fill" id="hp-fill"></div></div>
+      <span id="hp-val" class="hp-val">100</span>
+    </div>
+  </header>
+
+  <div class="mission-container">
+    <!-- Narrative context -->
+    <div class="narrative-box" id="narrative-box">
+      <div class="narrative-avatar" id="narrative-avatar">👤</div>
+      <div class="narrative-text">
+        <div class="narrative-who" id="narrative-who">Система</div>
+        <div class="narrative-msg" id="narrative-msg">Загрузка сценария...</div>
+      </div>
+    </div>
+
+    <!-- Attack simulation / interface mock -->
+    <div class="attack-simulation" id="attack-simulation">
+      <!-- Filled by JS -->
+    </div>
+
+    <!-- Question -->
+    <div class="question-box" id="question-box">
+      <h3 class="question-text" id="question-text">Что вы сделаете?</h3>
+      <div class="choices-grid" id="choices-grid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: RESULT (after each step)
+============================================================ -->
+<div id="screen-result" class="screen">
+  <div class="result-card" id="result-card">
+    <div class="result-icon" id="result-icon">✓</div>
+    <h2 class="result-title" id="result-title">Верно!</h2>
+    <p class="result-msg" id="result-msg"></p>
+    <div class="result-explain" id="result-explain">
+      <!-- Explanation of why action is safe/dangerous -->
+    </div>
+    <div class="result-hp-change" id="result-hp-change"></div>
+    <button class="btn-primary btn-large" id="btn-next-step">Продолжить →</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: SCENARIO COMPLETE
+============================================================ -->
+<div id="screen-complete" class="screen">
+  <div class="complete-wrap">
+    <div class="complete-icon" id="complete-icon">🛡️</div>
+    <h2 class="complete-title" id="complete-title">Сценарий пройден!</h2>
+    <div class="complete-stats">
+      <div class="cs-stat"><span class="cs-num" id="cs-correct">0</span><span class="cs-label">Верных ответов</span></div>
+      <div class="cs-stat"><span class="cs-num" id="cs-errors">0</span><span class="cs-label">Ошибок</span></div>
+      <div class="cs-stat"><span class="cs-num" id="cs-score">0</span><span class="cs-label">Очков</span></div>
+    </div>
+    <div class="league-up-banner" id="league-up-banner" style="display:none">
+      <span>🎉 Уровень повышен!</span>
+      <span id="new-league-name" class="league-name-big"></span>
+    </div>
+    <div class="complete-btns">
+      <button class="btn-primary btn-large" id="btn-back-to-map">← К карте</button>
+      <button class="btn-ghost btn-large" id="btn-view-profile">Мой прогресс</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: PROFILE / PERSONAL CABINET
+============================================================ -->
+<div id="screen-profile" class="screen">
+  <header class="app-header">
+    <button class="btn-back" id="btn-back-profile">← Карта</button>
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+        <path d="M18 3L4 9V18C4 26.28 10.12 34.03 18 36C25.88 34.03 32 26.28 32 18V9L18 3Z" fill="var(--color-primary)" opacity="0.2"/>
+        <path d="M18 3L4 9V18C4 26.28 10.12 34.03 18 36C25.88 34.03 32 26.28 32 18V9L18 3Z" stroke="var(--color-primary)" stroke-width="2" fill="none"/>
+        <path d="M12 18L16 22L24 14" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <button class="btn-theme btn-icon" data-theme-toggle aria-label="Тема">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </header>
+
+  <div class="profile-container">
+    <div class="profile-hero">
+      <div class="profile-avatar" id="profile-avatar">A</div>
+      <div class="profile-info">
+        <h2 class="profile-name" id="profile-name">Пользователь</h2>
+        <p class="profile-email" id="profile-email">user@example.com</p>
+        <div class="profile-league">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-gold)"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+          <span id="profile-league-name">Новичок</span>
+        </div>
+      </div>
+      <button class="btn-logout" id="btn-logout">Выйти</button>
+    </div>
+
+    <!-- HP / Security Level -->
+    <div class="stat-panel">
+      <h3 class="panel-title">Уровень защиты</h3>
+      <div class="hp-display">
+        <div class="hp-track-lg"><div class="hp-fill-lg" id="hp-fill-lg"></div></div>
+        <span class="hp-num" id="hp-num">100 HP</span>
+      </div>
+      <div class="hp-legend">
+        <span class="hpl hpl-danger">Уязвим</span>
+        <span class="hpl hpl-warn">Осторожен</span>
+        <span class="hpl hpl-ok">Защищён</span>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="sc-icon sc-green">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+        </div>
+        <span class="sc-num" id="stat-total-correct">0</span>
+        <span class="sc-label">Верных ответов</span>
+      </div>
+      <div class="stat-card">
+        <div class="sc-icon sc-red">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <span class="sc-num" id="stat-total-errors">0</span>
+        <span class="sc-label">Ошибок</span>
+      </div>
+      <div class="stat-card">
+        <div class="sc-icon sc-gold">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <span class="sc-num" id="stat-total-score">0</span>
+        <span class="sc-label">Всего очков</span>
+      </div>
+      <div class="stat-card">
+        <div class="sc-icon sc-blue">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/><line x1="12" y1="17" x2="12" y2="3"/></svg>
+        </div>
+        <span class="sc-num" id="stat-scenarios">0 / 3</span>
+        <span class="sc-label">Сценариев</span>
+      </div>
+    </div>
+
+    <!-- Success Rate -->
+    <div class="stat-panel">
+      <h3 class="panel-title">Процент успешных отражений атак</h3>
+      <div class="accuracy-bar-wrap">
+        <div class="accuracy-track"><div class="accuracy-fill" id="accuracy-fill"></div></div>
+        <span class="accuracy-num" id="accuracy-num">—</span>
+      </div>
+    </div>
+
+    <!-- Scenario progress -->
+    <div class="stat-panel">
+      <h3 class="panel-title">Прогресс по сценариям</h3>
+      <div class="scenario-progress-list">
+        <div class="spl-item">
+          <span class="spl-name">Офис</span>
+          <div class="spl-track"><div class="spl-fill" id="spl-office"></div></div>
+          <span class="spl-pct" id="spl-office-pct">0%</span>
+        </div>
+        <div class="spl-item">
+          <span class="spl-name">Дом</span>
+          <div class="spl-track"><div class="spl-fill" id="spl-home"></div></div>
+          <span class="spl-pct" id="spl-home-pct">0%</span>
+        </div>
+        <div class="spl-item">
+          <span class="spl-name">Публичный Wi-Fi</span>
+          <div class="spl-track"><div class="spl-fill" id="spl-wifi"></div></div>
+          <span class="spl-pct" id="spl-wifi-pct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- League system -->
+    <div class="stat-panel">
+      <h3 class="panel-title">Система лиг</h3>
+      <div class="leagues-row">
+        <div class="league-item" id="league-novice">
+          <div class="li-icon">🔰</div>
+          <span class="li-name">Новичок</span>
+          <span class="li-req">0–199 очков</span>
+        </div>
+        <div class="league-item" id="league-learner">
+          <div class="li-icon">📚</div>
+          <span class="li-name">Ученик</span>
+          <span class="li-req">200–499 очков</span>
+        </div>
+        <div class="league-item" id="league-defender">
+          <div class="li-icon">🛡️</div>
+          <span class="li-name">Защитник</span>
+          <span class="li-req">500–999 очков</span>
+        </div>
+        <div class="league-item" id="league-expert">
+          <div class="li-icon">⚔️</div>
+          <span class="li-name">Эксперт</span>
+          <span class="li-req">1000+ очков</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificate -->
+    <div class="cert-panel" id="cert-panel">
+      <h3 class="panel-title">Сертификат</h3>
+      <div id="cert-locked" class="cert-locked">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <p>Пройди все 3 сценария с точностью 70%+ чтобы получить сертификат</p>
+      </div>
+      <div id="cert-unlocked" class="cert-unlocked hidden">
+        <div class="certificate">
+          <div class="cert-header">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <path d="M18 3L4 9V18C4 26.28 10.12 34.03 18 36C25.88 34.03 32 26.28 32 18V9L18 3Z" fill="var(--color-primary)" opacity="0.3"/>
+              <path d="M18 3L4 9V18C4 26.28 10.12 34.03 18 36C25.88 34.03 32 26.28 32 18V9L18 3Z" stroke="var(--color-primary)" stroke-width="2" fill="none"/>
+              <path d="M12 18L16 22L24 14" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="cert-brand">CyberShield</span>
+          </div>
+          <div class="cert-body">
+            <p class="cert-sub">Настоящим удостоверяется, что</p>
+            <p class="cert-name" id="cert-name">Пользователь</p>
+            <p class="cert-course">успешно прошёл курс</p>
+            <p class="cert-course-name">«Образовательный симулятор защиты личных данных»</p>
+            <p class="cert-date" id="cert-date"></p>
+          </div>
+          <div class="cert-footer">
+            <div class="cert-seal">🏆</div>
+            <div class="cert-qr" id="cert-qr">QR</div>
+          </div>
+        </div>
+        <button class="btn-primary" id="btn-download-cert">Скачать сертификат</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
