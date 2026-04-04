@@ -186,8 +186,8 @@ const SCENARIOS = {
         },
         question: 'Будете ли вы вводить данные карты?',
         choices: [
-          { label: 'А', text: 'Да, введу — сайт выглядит как настоящие Госуслуги', correct: true },
-          { label: 'Б', text: 'Нет — URL подозрителен. Перейду через официальный gosuslugi.ru', correct: false },
+          { label: 'А', text: 'Да, введу — сайт выглядит как настоящие Госуслуги', correct: false },
+          { label: 'Б', text: 'Нет — URL подозрителен. Перейду через официальный gosuslugi.ru', correct: true },
           { label: 'В', text: 'Введу, но только номер карты — без CVV', correct: false },
           { label: 'Г', text: 'Позвоню в банк и спрошу, можно ли платить здесь', correct: false }
         ],
@@ -390,13 +390,13 @@ const SCENARIOS = {
         },
         question: 'Что вы сделаете?',
         choices: [
-          { label: 'А', text: 'Попрошу данные у друга', correct: false },
+          { label: 'А', text: 'Введу логин и пароль от Google — нужен же интернет', correct: false },
           { label: 'Б', text: 'Откажусь вводить пароль от соцсетей. Спрошу у ресепшена код авторизации', correct: true },
           { label: 'В', text: 'Введу пароль от ВКонтакте — он менее важный', correct: false },
           { label: 'Г', text: 'Создам новый аккаунт специально для этого входа', correct: false }
         ],
         correctIdx: 1,
-        explanation: `<strong>Поддельный Captive Portal — ловушка для кражи паролей.</strong> Сайт имитирует страницу авторизации, но URL — сторонний домен без HTTPS.<br><br>Легитимные captive portals просят только email или номер комнаты. Всегда уточняйте у персонала.`,
+        explanation: `<strong>Поддельный Captive Portal — ловушка для кражи паролей.</strong> Сайт имитирует страницу авторизации, но URL — сторонний домен без HTTPS.<br><br>Легитимные captive portals просят только email или номер комнаты — никогда пароли от Google/ВК. Всегда уточняйте у персонала.`,
         hpChange: { correct: +10, wrong: -25 },
         score: { correct: 55, wrong: 0 }
       },
