@@ -1,39 +1,18 @@
-# CyberShield Java
+## Getting Started
 
-Версия решения на Java Spring Boot + PostgreSQL.
+Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
 
-## Что реализовано
+## Folder Structure
 
-- Java 21 + Spring Boot 3
-- PostgreSQL
-- JWT-аутентификация
-- BCrypt-хэширование паролей
-- Сохранение прогресса, HP, очков и завершённых миссий
-- Swagger/OpenAPI через springdoc
-- Docker Compose
-- Фронтенд симулятора встроен в static-ресурсы Spring Boot
-- Подсказки и модальное окно с последствиями ошибки
+The workspace contains two folders by default, where:
 
-## Запуск
+- `src`: the folder to maintain sources
+- `lib`: the folder to maintain dependencies
 
-```bash
-docker compose up --build
-```
+Meanwhile, the compiled output files will be generated in the `bin` folder by default.
 
-После запуска:
+> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
 
-- Приложение: http://localhost:8080
-- Swagger UI: http://localhost:8080/swagger-ui.html
+## Dependency Management
 
-## Демо-вход
-
-- Email: demo@cybershield.ru
-- Пароль: demo123
-
-## Основные API
-
-- POST /api/auth/register
-- POST /api/auth/login
-- GET /api/users/me
-- POST /api/progress/attempt
-- GET /api/scenarios
+The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).

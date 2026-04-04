@@ -63,33 +63,10 @@ function showScreen(id) {
   });
   const target = document.getElementById('screen-' + id);
   if (target) {
-    // Сбрасываем форму авторизации при каждом открытии экрана auth
-    if (id === 'auth') resetAuthForms();
     target.style.display = 'flex';
-    // Небольшая задержка для стабильной анимации
-    setTimeout(() => { target.classList.add('active'); }, 10);
-    window.scrollTo(0, 0);
+    requestAnimationFrame(() => { target.classList.add('active'); });
+    window.scrollTo(0,0);
   }
-}
-
-// Сброс форм авторизации — всегда показываем вкладку «Войти»
-function resetAuthForms() {
-  // Переключить на вкладку «Войти»
-  document.querySelectorAll('.auth-tab').forEach((t, i) => {
-    t.classList.toggle('active', i === 0);
-  });
-  document.getElementById('login-form').classList.remove('hidden');
-  document.getElementById('register-form').classList.add('hidden');
-  // Очистить поля
-  ['login-email','login-pass','reg-name','reg-email','reg-pass'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.value = '';
-  });
-  // Скрыть ошибки
-  ['login-error','reg-error'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.classList.add('hidden');
-  });
 }
 
 // ─── DARK MODE ───────────────────────────────────────────────
@@ -139,11 +116,7 @@ function updateHPBars() {
 }
 
 // ─── AUTH ─────────────────────────────────────────────────────
-document.getElementById('btn-start').addEventListener('click', () => {
-  // Если уже залогинен — сразу на карту
-  if (STATE.currentUser) { updateMapUI(); showScreen('map'); return; }
-  showScreen('auth');
-});
+document.getElementById('btn-start').addEventListener('click', () => showScreen('auth'));
 document.getElementById('btn-profile').addEventListener('click', () => {
   if (STATE.currentUser) { showProfileScreen(); showScreen('profile'); }
   else showScreen('auth');
@@ -202,11 +175,6 @@ document.getElementById('register-form').addEventListener('submit', e => {
 });
 
 function afterLogin() {
-  // Очищаем поля форм после успешного входа
-  ['login-email','login-pass','reg-name','reg-email','reg-pass'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.value = '';
-  });
   updateMapUI();
   updateHPBars();
   showScreen('map');
@@ -261,7 +229,6 @@ document.getElementById('btn-view-profile').addEventListener('click', () => {
   showScreen('profile');
 });
 document.getElementById('btn-profile-nav').addEventListener('click', () => {
-  if (!STATE.currentUser) { showScreen('auth'); return; }
   showProfileScreen();
   showScreen('profile');
 });
@@ -629,12 +596,6 @@ function showProfileScreen() {
 // Logout
 document.getElementById('btn-logout').addEventListener('click', () => {
   STATE.currentUser = null;
-  // Полный сброс игрового состояния
-  STATE.currentScenario = null;
-  STATE.currentMissionIdx = 0;
-  STATE.sessionCorrect = 0;
-  STATE.sessionErrors = 0;
-  STATE.sessionScore = 0;
   showScreen('landing');
 });
 
@@ -674,11 +635,13 @@ ${u.name}
   a.click(); URL.revokeObjectURL(url);
 });
 
-// ─── INIT ─────────────────────────────────────────────────────
+// ─── DEMO / QUICK START (no auth) ─────────────────────────────
+// Allow exploring the map without full auth for demo purposes
+// If user somehow lands on map without auth, redirect to auth
 document.addEventListener('DOMContentLoaded', () => {
   loadUsers();
-  // Создать демо-аккаунт для быстрого входа на презентации
-  if (!getUser('demo@cybershield.ru')) {
+  // Demo: pre-create a demo user if none exist
+  if (Object.keys(STATE.users).length === 0) {
     createUser('Демо Пользователь', 'demo@cybershield.ru', 'demo123');
   }
   showScreen('landing');
